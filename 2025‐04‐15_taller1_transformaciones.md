@@ -44,8 +44,17 @@ Luego se dibuja el plot con matplotlib y se le asignan sus especidicaciones como
 ---
 
 ## Unity 
+Como es un entorno de desarrollo nuevo, es importante explorar y a su vez identificar las herramientas principales
 
-Crear escena 3D con cubo o esfera
+* Scene View: Donde se edita la escena 3D.
+* Game View: Muestra cómo se verá el juego.
+* Hierarchy: Lista los objetos en la escena).
+* Inspector: Muestra las propiedades de los objetos seleccionados.
+* Project: Contiene los archivos del proyecto (Assets).
+
+**Crear escena 3D con cubo o esfera**
+
+
 Script en C# con:
 Traslación aleatoria por eje
 Rotación constante con Time.deltaTime
@@ -53,7 +62,7 @@ Escala oscilante con Mathf.Sin(Time.time)
 
 ---
 
-### Three.js con React Three Fiber
+## Three.js con React Three Fiber
 
 Proyecto con Vite y R3F
 Animaciones con useFrame:
@@ -64,8 +73,36 @@ Bonus: agregar OrbitControls
 
 ---
 
-### Processing (2D o 3D)
+## Processing (2D o 3D)
 
-Sketch con figura geométrica
-Aplicar transformaciones con translate(), rotate(), scale()
-Uso de pushMatrix() / popMatrix() y millis() o frameCount para animar
+**Crear un sketch simple (2D o 3D)**. El sketch comienza configurando el entorno para trabajar en 3D, definiendo el tamaño de la ventana y el modo de renderizado, es decir que se configura el entorno.
+
+````Java
+void setup() {
+    size(600, 600, P3D); // Ventana 3D de 600x600 píxeles
+}
+````
+**Dibujar una figura geométrica (rect, ellipse o box)**: Como estamos en un ambiente 3d, se decide dibujar el cubo
+````Java
+void draw() {
+    background(200); // Fondo Gris tambien se puede poner en RGB     
+    translate(width/2, height/2); // Centrar
+    box(100);            // Cubo de lados 100
+}
+````
+![Pr- cube](https://github.com/user-attachments/assets/fe9621a2-84dc-45ea-9a66-5cbd1fbbbb5b)
+
+**Transformaciones**: `translate()`, `rotate()`, `scale()`<br>
+Se implementan transformaciones básicas como traslación, rotación y escalado.
+````Java
+void draw() {
+    background(200); // Fondo Gris tambien se puede poner en RGB     
+    translate(width/2, height/2); // Centrar
+    box(100);            // Cubo de lados 100
+}
+````
+
+**Aislar transformaciones**: `pushMatrix()` y `popMatrix()` <br>
+
+**Transformaciones en el tiempo**: `frameCount`, `millis()` o `sin()` <br>
+
