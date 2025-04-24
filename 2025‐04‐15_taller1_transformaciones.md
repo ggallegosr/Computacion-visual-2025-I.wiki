@@ -54,7 +54,6 @@ Como es un entorno de desarrollo nuevo, es importante explorar y a su vez identi
 
 **Crear escena 3D con cubo o esfera**
 
-
 Script en C# con:
 Traslación aleatoria por eje
 Rotación constante con Time.deltaTime
@@ -94,15 +93,66 @@ void draw() {
 
 **Transformaciones**: `translate()`, `rotate()`, `scale()`<br>
 Se implementan transformaciones básicas como traslación, rotación y escalado.
-````Java
+```` Java
 void draw() {
-    background(200); // Fondo Gris tambien se puede poner en RGB     
-    translate(width/2, height/2); // Centrar
-    box(100);            // Cubo de lados 100
+    background(200);
+    translate(width/2, height/2); // Traslada al centro
+    rotateX(frameCount * 0.01);   // Rota sobre el eje X
+    rotateY(frameCount * 0.01);   // Rota sobre el eje Y
+    scale(1.5);                   // Escala un 50% más grande
+    box(100);                     // Dibuja el cubo
+}
+````
+<img src="https://github.com/user-attachments/assets/a48222da-803c-4d4d-a40a-899eebcdeccc" alt="Gráfico del taller" width="350" height="280">
+
+**Aislar transformaciones**: `pushMatrix()` y `popMatrix()` <br>
+```` Java
+void draw() {
+    background(200);
+    pushMatrix();
+    translate(150, height/2, 0);
+    rotateY(frameCount * 0.01);
+    box(50);  // Primer cubo
+    popMatrix();
+
+    pushMatrix();
+    translate(450, height/2, 0);
+    rotateX(frameCount * 0.01);
+    scale(1.5);
+    box(75); // Segundo cubo
+    popMatrix();
+}
+````
+<img src="https://github.com/user-attachments/assets/2717c6c7-3d2a-4b11-8ab2-ba2a742a7ff8" alt="Gráfico del taller" width="370" height="280">
+
+**Transformaciones en el tiempo**: `frameCount`, `millis()` o `sin()` <br>
+Un ejemplo creativo en Processing, con un cubo que además de girar, moverse de forma ondulada y escalarse cíclicamente, cambia de color dinámicamente en función del tiempo.
+
+```` Java
+void draw() {
+    background(30); // Fondo oscuro
+
+    // Dinámicas basadas en el tiempo
+    float tx = 150 * sin(frameCount * 0.02); // Movimiento ondulado en X
+    float scaleFactor = 1 + 0.5 * sin(frameCount * 0.05); // Escala cíclica
+    float r = abs(255 * sin(frameCount * 0.03)); // Variación de color Rojo
+    float g = abs(255 * cos(frameCount * 0.03)); // Variación de color Verde
+    float b = abs(255 * sin(frameCount * 0.01)); // Variación de color Azul
+
+    // Aplicar transformaciones
+    translate(width/2 + tx, height/2, 0); // Movimiento ondulado
+    rotateX(frameCount * 0.02); // Rotación sobre eje X
+    rotateY(frameCount * 0.01); // Rotación sobre eje Y
+    scale(scaleFactor); // Escala dinámica
+
+    // Color dinámico
+    fill(r, g, b); // Color del cubo
+    stroke(255); // Bordes blancos
+    box(100); // Cubo con lado de 100 píxeles
 }
 ````
 
-**Aislar transformaciones**: `pushMatrix()` y `popMatrix()` <br>
+<img src="https://github.com/user-attachments/assets/8e0e5902-3189-4096-8c10-1931717bc69a" alt="Gráfico del taller" width="390" height="300">
 
-**Transformaciones en el tiempo**: `frameCount`, `millis()` o `sin()` <br>
+
 
