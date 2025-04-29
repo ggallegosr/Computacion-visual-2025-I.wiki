@@ -10,6 +10,8 @@ import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 from ipywidgets import interact, IntSlider, VBox # Seccion interactiva
+import imageio
+from PIL import Image
 ```
 
 > Se utilizó IA (ChatGPT) para desarrollar el código, se le pasó el siguiente prompt : _Quiero que me guies en esta práctica, quiero un code comentado y limpio para lograr entender como funciona:_  , los comentarios de la bitácora son propios y documentan el funcionamiento del code.
@@ -81,6 +83,10 @@ sobel_x = np.array([
 Luego se procede a aplicar la convolución por cada filtro (kernel) a la imagen y a la vez se aplican los filtros de openCV para posteriormente realizar la comparativa.
 
 <img src="https://github.com/user-attachments/assets/de912c0a-b59c-4e22-9753-cd138e00975c" width="580"/>
+
+**Visualización Interactiva**
+<img src="https://github.com/user-attachments/assets/1147c94f-cf49-4b56-acf5-33c7b7c4a274" width="350"/>
+
 
 ---
 ### Etapa 2 : Interfaz 
