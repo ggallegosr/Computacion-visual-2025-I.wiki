@@ -83,7 +83,7 @@ Luego se procede a aplicar la convolución por cada filtro (kernel) a la imagen 
 <img src="https://github.com/user-attachments/assets/de912c0a-b59c-4e22-9753-cd138e00975c" width="580"/>
 
 ---
-### Etapa 2 : Interfaz interactiva
+### Etapa 2 : Interfaz 
 
 - Se genera una función para aplicar un kernel personalizado, la cual se podrá usar de forma interactiva mediante sliders `cv2.createTrackbar` para probar diferentes valores del kernel.
 
