@@ -20,7 +20,7 @@ El desarrollo de este taller se dividió en dos fases principales: **implementac
 
 ### Etapa 1: Implementación manual de Convoluciones
 
-- Se cargó una imagen en escala de grises mediante OpenCV (`cv2.imread`) para asegurar que los filtros se apliquen sobre una matriz bidimensional.
+- Se cargó una imagen en escala de grises mediante OpenCV (`cv2.imread`) para asegurar que los filtros se apliquen sobre una matriz bidimensional. <br>
 ![mariposaBinarizada](https://github.com/user-attachments/assets/3d1c4e6a-e5ad-433a-8705-f7f910585b15) <br>
 
 La siguiente función aplica una operación de convolución sobre una imagen en escala de grises, usando un kernel personalizado. Una convolución es una operación matemática, que permite aplicar a la imagen  filtros como desenfoque, detección de bordes, enfoque, etc.
@@ -139,5 +139,5 @@ Se observa que se pueden cambiar los valores y con ello evidenciar la comparativ
 
 
 ### Conclusiones
-Con este ejercicio se logra entender en profundidad cómo se aplican los filtros en el procesamiento digital de imágenes, destacando el rol fundamental que tiene la convolución en tareas como suavizado, realce de bordes o detección de esquinas. La implementación manual permite visualizar cómo se procesan los píxeles uno a uno, y cómo el diseño del kernel afecta directamente el resultado. Además, integrar una interfaz interactiva potenció la exploración práctica, facilitando la comprensión del efecto de cada parámetro sobre la imagen. .
+Con este ejercicio se logra entender en profundidad cómo se aplican los filtros en el procesamiento digital de imágenes, destacando el rol fundamental que tiene la convolución en tareas como suavizado, realce de bordes o detección de esquinas. La implementación manual permite visualizar cómo se procesan los píxeles uno a uno, y cómo el diseño del kernel afecta directamente el resultado. Además, integrar una interfaz interactiva potenció la exploración práctica, facilitando la comprensión del efecto de cada parámetro sobre la imagen.
 
