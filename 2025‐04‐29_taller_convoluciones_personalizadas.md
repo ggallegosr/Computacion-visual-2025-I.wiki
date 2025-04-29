@@ -82,9 +82,9 @@ sobel_x = np.array([
 ````
 Luego se procede a aplicar la convolución por cada filtro (kernel) a la imagen y a la vez se aplican los filtros de openCV para posteriormente realizar la comparativa.
 
-<img src="https://github.com/user-attachments/assets/de912c0a-b59c-4e22-9753-cd138e00975c" width="580"/>
+<img src="https://github.com/user-attachments/assets/de912c0a-b59c-4e22-9753-cd138e00975c" width="580"/> <br>
 
-**Visualización Interactiva**
+**Cambios entre filtros** <br>
 <img src="https://github.com/user-attachments/assets/1147c94f-cf49-4b56-acf5-33c7b7c4a274" width="350"/>
 
 
