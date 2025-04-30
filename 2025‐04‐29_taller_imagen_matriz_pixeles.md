@@ -64,6 +64,9 @@ alpha = 1.2  # Contraste
 beta = 20    # Brillo
 img_adjusted = cv2.convertScaleAbs(img, alpha=alpha, beta=beta)
 ````
+
+<img src="https://github.com/user-attachments/assets/704937a8-72ed-4169-81b2-b358e5555932" width="450"/> <br>
+
 ### Aprendizajes
 Los aprendizajes a destacar de esta práctica son los siguientes:
 
