@@ -6,7 +6,7 @@ Comparar y convertir entre distintos formatos de modelos 3D: `.OBJ`, `.STL` y `.
 🔹 Actividades por entorno <br>
 Se trabajará tanto en Python como en Three.js, utilizando herramientas de análisis, conversión y visualización.
 
-### Desarrollo Colab
+### **Desarrollo Colab**
 
 1. Se instalan las dependencias necesarias y las librerías 
 ````Python
@@ -84,7 +84,74 @@ from google.colab import files
 
 ### **Desarrollo Three.js**
 
+1. Para visualizar los modelos 3D en un entorno web, se creó un proyecto usando Vite. El proyecto se inicializó con el siguiente comando:
+````Python
+npm create vite@latest SkullViewerNEW -- --template react
+````
+
+* Esto generó una estructura básica de proyecto con React, incluyendo las carpetas `src/` y `public/`, y archivos como `package.json` y `vite.config.js`.
+
+
+2. Se instalaron las dependencias necesarias para trabajar con Three.js y React Three Fiber, que permiten integrar y visualizar modelos 3D en React:
+````Python
+npm install three @react-three/fiber @react-three/drei
+````
+
+* `three`: Librería principal para gráficos 3D.
+* `@react-three/fiber`: Integración de Three.js con React.
+*` @react-three/drei`: Utilidades y componentes adicionales para Three.js.
+
+
+3.Los modelos 3D (`12140_Skull_v3_L2.obj`, `12140_Skull_v3_L2.mtl`, `skull.stl`, `skull.glb`) se colocaron en la carpeta `public/models/`. Esto permite que Vite los pueda reconocer como estáticos accesibles en la URL `/models/`. 
+
+
+4.Ahora se debe desarrollar el componente principal en `src/App.jsx` para visualizar los modelos 3D y permitir cambiar entre formatos (OBJ, STL, GLTF) mediante un selector. Hubo problemas iniciales con la pantalla en blanco y errores de importación:
+
+* **Errores de Importación**: Inicialmente, se intentó importar `OBJLoader` y `STLLoader` desde @react-three/drei, pero estos no eran exportados directamente. Con ayuda de Grok, se corrigió importándolos desde `three/examples/jsm/loaders/OBJLoader` y `three/examples/jsm/loaders/STLLoader`.
+
+Con este ajuste el código `App.jsx` permite cargar y visualizar los modelos, con controles de órbita y un conteo de vértices para análisis. A continuación, el código corregido:
+
+````Python
+import { useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, useGLTF } from '@react-three/drei';
+import { useLoader } from '@react-three/fiber';
+import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader';
+import { STLLoader } from 'three/examples/jsm/loaders/STLLoader';
+
+function Model({ format }) {
+  let model;
+  const modelPaths = {
+    OBJ: '/models/12140_Skull_v3_L2.obj',
+    STL: '/models/skull.stl',
+    GLTF: '/models/skull.glb',
+  };
+
+  console.log(`Cargando modelo para el formato: ${format}`);
+````
+
+5. Se  inicia el servidor de desarrollo y para visualizar los modelos en el navegador:
+````bash
+npm install
+npm run dev
+````
+
+**Resultado de cada modelo** <br>
+
+`OBJ`
+![image](https://github.com/user-attachments/assets/9a380131-aba8-4ae5-9c68-a982bf14800e)
+
+`SLT`
+![image](https://github.com/user-attachments/assets/a2a8d6d2-24bb-45c6-ba7c-7fe7a7b73a92)
+
+
+`GLTF` --> Este formato si muestra las texturas que están contenidas en el archivo `Skull.jpg`
+![image](https://github.com/user-attachments/assets/c84b70dd-e008-4b8f-8376-2cc71aa25e0a)
+
+
+
 ### Aprendizaje
+El trabajo con los formatos 3D (OBJ, STL y GLTF) resultó un desafío simporatnte y a la vez entretenido, especialmente al enfrentar las limitaciones y diferencias entre ellos, como la falta de soporte de texturas en STL o la complejidad jerárquica de GLTF, lo que requirió un aprendizaje profundo para adaptarme a cada uno. Usar Blender para convertir los modelos fue un obstáculo inicial debido a la curva de aprendizaje, pero se convirtió en una herramienta clave para estandarizar los formatos, mientras que la integración con Three.js y React Three Fiber a través de Vite presentó retos adicionales al resolver errores de importación, destacando la importancia de la depuración en la consola (aquí pude reconocer el error) y la gestión de activos estáticos.
 
 ### Conclusiones 
-
+ A pesar de las dificultades, este proyecto demostró que combinar entornos como Colab para análisis y reconocimiento, Blender para conversión y Three.js para visualización permite un flujo de trabajo complementario y efectivo, consolidando mi comprensión de los formatos 3D de forma inicial y reforzando la necesidad de dominar las dependencias.
